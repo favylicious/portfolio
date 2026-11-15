@@ -296,6 +296,14 @@
         }
     }
 
+    /* touch browsers keep a tapped element :hover until the next tap elsewhere, which would leave
+       an opened accordion section filled in (its text the same colour): no hover fill there */
+    @media not all and (hover: hover) {
+        &:hover:not(:focus-visible)::before {
+            width: 0;
+        }
+    }
+
     /* the shader version (dither-wipe.ts) has attached and draws the fill instead */
     &[data-shader-wipe]::before {
         display: none;

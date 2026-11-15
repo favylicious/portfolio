@@ -272,7 +272,13 @@ export function attachDitherWipe(trigger: HTMLElement, host: HTMLElement) {
 		},
 	});
 	const controller = new AbortController();
-	const sync = () => wipe.setActive(trigger.matches(":hover, :focus-visible"));
+	// :hover only counts on devices that really hover: touch browsers leave a tapped element
+	// :hover until the next tap elsewhere, which would leave an opened section filled in
+	const canHover = matchMedia("(hover: hover)");
+	const sync = () =>
+		wipe.setActive(
+			trigger.matches(":focus-visible") || (canHover.matches && trigger.matches(":hover")),
+		);
 	for (const type of ["pointerenter", "pointerleave", "focus", "blur"] as const)
 		trigger.addEventListener(type, sync, { signal: controller.signal });
 	sync();
