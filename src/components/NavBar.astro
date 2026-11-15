@@ -1,4 +1,5 @@
 ---
+import { Menu, X } from "lucide-react";
 import NavLink from "./NavLink.astro";
 import Logo from "@assets/logo.svg";
 
@@ -21,14 +22,16 @@ const mobileLink = "place-items-start text-4xl py-3";
             class="nav-in-right md:hidden grid *:col-start-1 *:row-start-1 px-1 text-primary text-4xl cursor-pointer rounded-md has-focus-visible:ring-3"
         >
             <input id="menu" type="checkbox" aria-label="Toggle menu" class="peer sr-only" />
-            <i
+            <Menu
                 aria-hidden="true"
-                class="ph-bold ph-list transition-[opacity,rotate] duration-300 peer-checked:opacity-0 peer-checked:rotate-90 motion-reduce:transition-none"
-            ></i>
-            <i
+                strokeWidth={2.5}
+                className="size-[1em] transition-[opacity,rotate] duration-300 peer-checked:opacity-0 peer-checked:rotate-90 motion-reduce:transition-none"
+            />
+            <X
                 aria-hidden="true"
-                class="ph-bold ph-x opacity-0 -rotate-90 transition-[opacity,rotate] duration-300 peer-checked:opacity-100 peer-checked:rotate-0 motion-reduce:transition-none"
-            ></i>
+                strokeWidth={2.5}
+                className="size-[1em] opacity-0 -rotate-90 transition-[opacity,rotate] duration-300 peer-checked:opacity-100 peer-checked:rotate-0 motion-reduce:transition-none"
+            />
         </label>
     </nav>
 

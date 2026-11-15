@@ -2,6 +2,7 @@
 // reduced motion). Two variants: B moves the heading alone (the default, and the only one in
 // production); C moves the chevron with it. In dev, ?variant=B|C or the switcher in the dev
 // toolbar picks one.
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
 	motion,
 	useMotionValue,
@@ -75,7 +76,7 @@ export function CursorFollow({ children }: { children: ReactNode }) {
 								className="grid size-7 place-items-center rounded-md text-slate-400 hover:bg-slate-800 hover:text-slate-200 focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:outline-none"
 								onClick={() => cycle(-1)}
 							>
-								<i className="ph-bold ph-caret-left" aria-hidden="true" />
+								<ChevronLeft aria-hidden="true" strokeWidth={2.5} className="size-4" />
 							</button>
 							<span aria-live="polite" className="text-slate-400">
 								Variant <span className="text-primary">{variant}</span>:{" "}
@@ -87,7 +88,7 @@ export function CursorFollow({ children }: { children: ReactNode }) {
 								className="grid size-7 place-items-center rounded-md text-slate-400 hover:bg-slate-800 hover:text-slate-200 focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:outline-none"
 								onClick={() => cycle(1)}
 							>
-								<i className="ph-bold ph-caret-right" aria-hidden="true" />
+								<ChevronRight aria-hidden="true" strokeWidth={2.5} className="size-4" />
 							</button>
 						</div>
 					</>,

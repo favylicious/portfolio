@@ -4,7 +4,7 @@ import AboutAccordion from "@components/AboutAccordion";
 import JourneyTimeline from "@components/JourneyTimeline.astro";
 import { getProjects } from "../content.config";
 import { byDateAsc, formatShortDate } from "@util/date";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 
 const projects = (await getProjects())
     .sort((a, b) => byDateAsc(b.data.pubDate, a.data.pubDate))
@@ -93,9 +93,10 @@ const SCROLL_CUE_DELAY_MS = HEADING_DONE_MS + 1000;
             <span class="font-display text-xs tracking-[0.3em] text-slate-600">
                 SCROLL
             </span>
-            <i
-                class="fa-solid fa-chevron-down block text-slate-700 text-[1.8rem] animate-pulse"
-            ></i>
+            <ChevronDown
+                strokeWidth={2.5}
+                className="block size-[1.8rem] text-slate-700 animate-pulse"
+            />
         </div>
     </section>
     <!-- on the navbar's grid (content-grid), so the content starts where the navbar content does -->
