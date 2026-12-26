@@ -2,7 +2,8 @@ import { createDitherGlow, type DitherGlow } from "./dither-glow";
 
 /**
  * Cursor glow for one grid, drawn (dithered, on the GPU) into `glowHost`, an element covering the
- * grid. Return cleanup for Astro's client-side page swaps.
+ * grid. It stands in for the hidden native cursor, so it sits exactly on the pointer; only its
+ * strength is eased. Return cleanup for Astro's client-side page swaps.
  */
 export function attachProjectGridEffects(
 	grid: HTMLElement,
@@ -18,8 +19,6 @@ export function attachProjectGridEffects(
 	let x = 0;
 	let y = 0;
 	let opacity = 0;
-	let targetX = 0;
-	let targetY = 0;
 	let targetOpacity = 0;
 	let lastPointer: { x: number; y: number } | undefined;
 	// created on first use, so touch devices (which never get the glow) don't spin up WebGL
@@ -35,19 +34,10 @@ export function attachProjectGridEffects(
 		frame = 0;
 		const elapsed = previousTime ? time - previousTime : 16;
 		previousTime = time;
-		const follow = reducedMotion.matches ? 1 : 1 - Math.exp(-elapsed / 85);
-		x += (targetX - x) * follow;
-		y += (targetY - y) * follow;
-		opacity += (targetOpacity - opacity) * follow;
-		const settled =
-			Math.abs(targetX - x) < 0.1 &&
-			Math.abs(targetY - y) < 0.1 &&
-			Math.abs(targetOpacity - opacity) < 0.001;
-		if (settled) {
-			x = targetX;
-			y = targetY;
-			opacity = targetOpacity;
-		}
+		const fade = reducedMotion.matches ? 1 : 1 - Math.exp(-elapsed / 85);
+		opacity += (targetOpacity - opacity) * fade;
+		const settled = Math.abs(targetOpacity - opacity) < 0.001;
+		if (settled) opacity = targetOpacity;
 		paint();
 		if (!settled) frame = requestAnimationFrame(animate);
 	};
@@ -78,23 +68,22 @@ export function attachProjectGridEffects(
 			leave();
 			return;
 		}
-		targetX = clientX - rect.left;
-		targetY = clientY - rect.top;
+		x = clientX - rect.left;
+		y = clientY - rect.top;
 		// Full size at 5% inward, shrinking gradually to zero at 1% inward.
 		const edgeDistance = Math.min(
-			targetX / rect.width,
-			1 - targetX / rect.width,
-			targetY / rect.height,
-			1 - targetY / rect.height,
+			x / rect.width,
+			1 - x / rect.width,
+			y / rect.height,
+			1 - y / rect.height,
 		);
 		const intensity = Math.max(0, Math.min(1, (edgeDistance - 0.01) / 0.04));
 		targetOpacity = intensity * intensity * (3 - 2 * intensity);
-		if (!inside) {
-			x = targetX;
-			y = targetY;
-			inside = true;
-		}
+		inside = true;
 		grid.dataset.pointerActive = "";
+		// Now, not in animate(): the shader's own frame loop runs before it, so a position set
+		// there would show a frame late.
+		paint();
 		schedule();
 	};
 	const move = (event: PointerEvent) => {
