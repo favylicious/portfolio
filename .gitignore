@@ -33,3 +33,6 @@ plans/
 
 # local scratch notes (change summaries and the like)
 tmp/
+
+# Cloudflare build output
+.cloudflare/
