@@ -1,4 +1,6 @@
 ---
+import { ArrowUpRight } from "lucide-react";
+
 const props = Astro.props;
 ---
 
@@ -14,9 +16,11 @@ const props = Astro.props;
 	</span>
 	{
 		props.href.startsWith("https://") && (
-			<i
+			<ArrowUpRight
+				role="img"
 				aria-label="external link"
-				class="my-auto ph-bold ph-arrow-up-right text-primary text-base font-semibold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform ease-in-out"
+				strokeWidth={2.5}
+				className="my-auto size-4 shrink-0 text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform ease-in-out"
 			/>
 		)
 	}
