@@ -1,6 +1,6 @@
 [
     {
-        "id": "placeholder-intern",
+        "id": "govtech-intern",
         "role": "developer intern.",
         "company": "GovTech Singapore",
         "logo": "../assets/journey/govtech.png",
@@ -11,11 +11,11 @@
         "tags": ["singapore", "govtech"]
     },
     {
-        "id": "placeholder-next",
+        "id": "smu-graduation",
         "role": "graduating.",
         "company": "SMU",
         "logo": "../assets/journey/smu.svg",
-        "start": "2027-06-01",
+        "start": "2030-05-01",
         "future": true,
         "summary": "I currently study at SMU, pursuing a degree in Information Systems.",
         "tags": ["uni"]

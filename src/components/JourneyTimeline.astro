@@ -49,7 +49,7 @@ const parseSummary = (summary: string) => {
             entries.map(({ data }, index) => {
                 const current = !data.future && !data.end;
                 const dates = data.future
-                    ? "next"
+                    ? formatYear(data.start)
                     : `${formatYear(data.start)} — ${data.end ? formatYear(data.end) : "now"}`;
                 return (
                     <li
@@ -61,11 +61,7 @@ const parseSummary = (summary: string) => {
                     >
                         <span data-dot aria-hidden="true" class="journey-dot" />
                         <p class="journey-fade font-display text-sm leading-5 tracking-widest text-muted-foreground md:pt-[calc(var(--dot-y)-0.625rem)]">
-                            {data.future ? (
-                                dates
-                            ) : (
-                                <time datetime={data.start.toISOString()}>{dates}</time>
-                            )}
+                            <time datetime={data.start.toISOString()}>{dates}</time>
                         </p>
                         <div class="journey-fade mt-2 md:mt-0">
                             <h3 class="journey-title font-serif text-4xl font-normal leading-[1.1] tracking-normal text-white">

@@ -60,7 +60,7 @@ const tags = defineCollection({
 });
 
 // Journey timeline (JourneyTimeline.astro). No `end` = the current entry; `future` = a planned entry on
-// the road ahead (drawn dashed, labelled "next").
+// the road ahead (drawn dashed, labelled with its start year).
 const journey = defineCollection({
     loader: file("./src/content/journey.json"),
     // logo: path relative to journey.json, e.g. "../assets/journey/govtech.png"
