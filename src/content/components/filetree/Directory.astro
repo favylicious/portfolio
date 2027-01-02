@@ -1,4 +1,5 @@
 ---
+import { File, Folder } from "lucide-react";
 import type { DirectoryProps } from "./Filetree.astro";
 
 interface Props extends DirectoryProps {}
@@ -54,8 +55,13 @@ const { name, files, open = false } = Astro.props;
 				</svg>
 			))
 		}
-		<!-- TODO: temp until tw v4 not-* variants are supported in astro -->
-		<i class:list={["text-sm text-center mr-3", files ? `fa-solid fa-folder` : "fa-regular fa-file"]}></i>
+		{
+			files ? (
+				<Folder aria-hidden="true" fill="currentColor" className="size-3.5 shrink-0 mr-3" />
+			) : (
+				<File aria-hidden="true" className="size-3.5 shrink-0 mr-3" />
+			)
+		}
 		<span class:list={[`text-sm font-display relative`, files && `before:content-['\\/'] before:-mr-1`]}>
 			{name}
 		</span>

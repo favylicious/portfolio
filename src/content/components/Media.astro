@@ -1,6 +1,7 @@
 ---
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
+import { X } from "lucide-react";
 
 interface Props {
 	src: ImageMetadata;
@@ -18,9 +19,10 @@ const { src, alt } = Astro.props;
 	>
 		<Image class="relative w-full" src={src} alt={alt} />
 		<button
+			aria-label="Close"
 			class="p-1 absolute right-4 top-4 aspect-square grid place-items-center frame-border cursor-pointer hover:ring-slate-400"
 		>
-			<i class="ph-bold ph-x text-2xl text-slate-300 pointer-events-none"></i>
+			<X aria-hidden="true" strokeWidth={2.5} className="size-6 text-slate-300 pointer-events-none" />
 		</button>
 	</dialog>
 	<Image

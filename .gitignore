@@ -28,5 +28,11 @@ pnpm-debug.log*
 
 .wrangler/
 
-# cf build output and local state
+# local audit backlog and plans
+plans/
+
+# local scratch notes (change summaries and the like)
+tmp/
+
+# Cloudflare build output
 .cloudflare/

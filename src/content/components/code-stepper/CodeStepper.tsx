@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useMemo, useState } from "react";
 import { cn } from "src/util/cn";
@@ -72,7 +73,7 @@ export const CodeStepper: React.FC<Props> = ({ stepId, code, lang }) => {
 						"rounded-lg transition"
 					)}
 				>
-					<i aria-hidden="true" className="ph-bold ph-caret-left">previous</i>
+					<ChevronLeft aria-hidden="true" strokeWidth={2.5} className="size-[1em]" />
 				</button>
 				<div className="flex h-8 text-center text-2xl text-primary font-bold font-display [&_span]:block [&_span]:leading-[32px] overflow-y-hidden">
 					<div className="mr-2 text-white">Step </div>
@@ -112,7 +113,7 @@ export const CodeStepper: React.FC<Props> = ({ stepId, code, lang }) => {
 						"rounded-lg transition"
 					)}
 				>
-					<i aria-hidden="true" className="ph-bold ph-caret-right">next</i>
+					<ChevronRight aria-hidden="true" strokeWidth={2.5} className="size-[1em]" />
 				</button>
 			</div>
 			{/* one persistent instance, so shiki-magic-move morphs from the previous step's tokens */}
